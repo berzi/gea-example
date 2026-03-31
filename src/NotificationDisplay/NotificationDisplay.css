@@ -1,0 +1,59 @@
+.notification-stack {
+  position: fixed;
+  inset-block-end: 6vb;
+  inset-inline-end: 4vi;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 50vw;
+}
+
+@property --notificationDuration {
+  syntax: "<time>";
+  inherits: false;
+  initial-value: 5000ms;
+}
+
+@keyframes loading-bar {
+  0% {
+    width: 0;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.notification {
+  --playState: running;
+  --paddingBlock: 6px;
+  --loadingBarHeight: 4px;
+
+  position: relative;
+  padding-inline: 12px;
+  padding-block: var(--paddingBlock);
+  /* Note: should be converted to semantic, but doesn't seem to work yet. */
+  border-radius: 8px 0 8px 8px;
+  cursor: default;
+
+  &:hover {
+    --playState: paused;
+  }
+
+  &::before {
+    --notificationDuration: attr(data-duration ms);
+
+    content: "";
+    position: absolute;
+    top: 0;
+    inset-inline-start: 0;
+    height: var(--loadingBarHeight, 4px);
+    background: rgba(255, 255, 255, 0.5);
+    animation: loading-bar var(--notificationDuration) linear;
+    animation-play-state: var(--playState);
+  }
+
+  &.success {
+    background: #45ad4f;
+    color: #fff;
+  }
+}
